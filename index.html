@@ -21,6 +21,7 @@
   <!-- Google Fonts: Cinzel, Noto Sans KR, Noto Serif KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
   
   <!-- Lucide Icons -->
@@ -42,41 +43,173 @@
   </script>
 
   <style>
-    /* Custom scrollbar - light theme */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.8); }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.8); }
-
-    .aspect-slide { aspect-ratio: 16 / 9; }
-
-    .glass-panel {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    /* ===== GraceSlide Pro redesign 2026-12-13 : dark studio, navy + gold ===== */
+    :root{
+      --ink:#0a1122; --ink2:#101a33; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
+      --line:rgba(255,255,255,.10); --txt:#f2efe6; --mut:#a8b0c4; --gold:#c9a227; --gold2:#e7c65a;
+      --navy:#1e3a5f; --ease:cubic-bezier(.22,1,.36,1);
     }
-  </style>
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif !important;
+      background:
+        radial-gradient(900px 480px at 85% -10%, rgba(201,162,39,.16), transparent 60%),
+        radial-gradient(800px 520px at -10% 0%, rgba(30,58,95,.55), transparent 60%),
+        var(--ink) !important;
+      color:var(--txt) !important; letter-spacing:-.01em; overflow-x:hidden;
+    }
+    ::selection{background:rgba(201,162,39,.45);color:#fff}
+    /* drifting slide-frame motif */
+    body::before,body::after{
+      content:"";position:fixed;z-index:0;pointer-events:none;border:1.5px solid rgba(231,198,90,.20);
+      border-radius:18px;aspect-ratio:16/9;
+    }
+    body::before{width:340px;top:110px;right:-120px;transform:rotate(7deg);animation:gsDrift 9s var(--ease) infinite alternate}
+    body::after{width:240px;bottom:60px;left:-110px;transform:rotate(-8deg);border-color:rgba(255,255,255,.10);animation:gsDrift 11s var(--ease) infinite alternate-reverse}
+    @keyframes gsDrift{from{translate:0 0}to{translate:0 -22px}}
+    @keyframes gsRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+    @keyframes gsStage{from{opacity:0;transform:translateX(46px) scale(.985)}to{opacity:1;transform:none}}
+    @keyframes gsSheen{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(240%) skewX(-18deg)}}
+    main,footer{position:relative;z-index:1}
+    ::-webkit-scrollbar{width:8px;height:8px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:rgba(201,162,39,.35);border-radius:99px}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(201,162,39,.6)}
+    .aspect-slide{aspect-ratio:16/9}
+    .glass-panel{background:var(--panel) !important;border:1px solid var(--line) !important;box-shadow:0 18px 44px rgba(0,0,0,.35) !important;backdrop-filter:blur(14px)}
+
+    /* header */
+    header{
+      background:rgba(10,17,34,.72) !important;border-bottom:1px solid var(--line) !important;
+      backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+      padding:16px 20px !important;box-shadow:none !important;animation:gsRise .55s var(--ease) both;
+    }
+    header h1{font-family:Cinzel,'Noto Serif KR',serif;font-size:27px !important;font-weight:800;letter-spacing:.02em;color:var(--txt) !important;line-height:1.1}
+    header p{color:var(--mut) !important;font-size:13px !important;margin-top:3px}
+    header .text-slate-400{color:rgba(168,176,196,.65) !important}
+    .gs-logo{background:var(--gold) !important;border-radius:15px !important;box-shadow:0 10px 26px rgba(201,162,39,.35) !important;ring:none;transition:transform .35s var(--ease)}
+    .gs-logo:hover{transform:rotate(-5deg) scale(1.05)}
+    .gs-logo svg{color:var(--ink) !important}
+    .gs-pro{background:transparent !important;color:var(--gold2) !important;border:1px solid rgba(201,162,39,.55) !important;border-radius:999px !important;padding:2px 10px !important;font-family:'Pretendard Variable',Pretendard,sans-serif;letter-spacing:.14em}
+    /* api key pill */
+    header .group{background:rgba(255,255,255,.06) !important;border:1px solid var(--line) !important;border-radius:999px !important;padding:5px 6px 5px 14px !important;box-shadow:none !important}
+    #api-key-input{color:var(--txt) !important;font-size:13px !important}
+    #api-key-input::placeholder{color:rgba(168,176,196,.6)}
+    #api-status-badge{background:rgba(255,255,255,.05) !important;border:1px solid var(--line) !important;border-radius:999px !important;color:var(--mut) !important}
+    /* header buttons */
+    header button{border-radius:999px !important;font-size:13.5px !important;padding:10px 18px !important;transition:transform .18s var(--ease),background .25s,color .25s,border-color .25s !important}
+    header button:active{transform:scale(.96)}
+    #btn-verify-api{background:transparent !important;border:1px solid rgba(201,162,39,.6) !important;color:var(--gold2) !important;box-shadow:none !important}
+    #btn-verify-api:hover{background:rgba(201,162,39,.14) !important}
+    #btn-help,#btn-load-sample{background:rgba(255,255,255,.05) !important;border:1px solid var(--line) !important;color:var(--txt) !important}
+    #btn-help:hover,#btn-load-sample:hover{background:rgba(255,255,255,.11) !important;color:#fff !important}
+    #btn-export-pptx{position:relative;overflow:hidden;background:var(--gold) !important;color:var(--ink) !important;font-weight:800 !important;font-size:14.5px !important;padding:12px 22px !important;box-shadow:0 12px 30px rgba(201,162,39,.32) !important;border:none !important}
+    #btn-export-pptx:hover{background:var(--gold2) !important}
+    #btn-export-pptx::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-130%) skewX(-18deg)}
+    #btn-export-pptx:hover::after{animation:gsSheen .8s var(--ease)}
+
+    /* layout + panels */
+    main{gap:22px !important;padding:26px 20px 34px !important}
+    main>div{gap:22px}
+    main>div>*{animation:gsRise .6s var(--ease) both}
+    main>div:first-child>*:nth-child(2){animation-delay:.09s}
+    main>div:last-child>*:nth-child(1){animation-delay:.05s}
+    main>div:last-child>*:nth-child(2){animation-delay:.13s}
+    main>div:last-child>*:nth-child(3){animation-delay:.21s}
+    .gs-panel{background:var(--panel) !important;border:1px solid var(--line) !important;border-radius:24px !important;box-shadow:0 18px 44px rgba(0,0,0,.32) !important;backdrop-filter:blur(12px)}
+    main h2,main h3{color:var(--txt) !important;font-size:17px !important;letter-spacing:-.01em}
+    main h2 svg,main h3 svg{color:var(--gold2) !important}
+    main label{color:var(--gold2) !important;font-size:12px !important;font-weight:700 !important;letter-spacing:.12em}
+    main .text-slate-600,main .text-slate-500{color:var(--mut) !important}
+    main p.text-sm{font-size:14.5px !important;line-height:1.65}
+    /* fields (chrome only: left column + toolbar) */
+    main>div:first-child input[type=text],main>div:first-child textarea{
+      background:rgba(255,255,255,.055) !important;border:1px solid var(--line) !important;border-radius:15px !important;
+      color:var(--txt) !important;font-size:16px !important;padding:13px 16px !important;transition:border-color .25s,box-shadow .25s !important;
+    }
+    main>div:first-child textarea{font-size:15px !important;line-height:1.75 !important}
+    main>div:first-child input::placeholder,main>div:first-child textarea::placeholder{color:rgba(168,176,196,.55)}
+    main>div:first-child input:focus,main>div:first-child textarea:focus{border-color:rgba(201,162,39,.75) !important;box-shadow:0 0 0 4px rgba(201,162,39,.16) !important;outline:none}
+    /* main CTA */
+    #btn-parse-scriptures{
+      position:relative;overflow:hidden;background:var(--gold) !important;color:var(--ink) !important;border:none !important;
+      border-radius:999px !important;min-height:58px;font-size:16.5px !important;font-weight:800 !important;letter-spacing:-.01em;
+      box-shadow:0 16px 36px rgba(201,162,39,.30) !important;transition:transform .18s var(--ease),background .25s !important;
+    }
+    #btn-parse-scriptures:hover{background:var(--gold2) !important}
+    #btn-parse-scriptures:active{transform:scale(.98)}
+    #btn-parse-scriptures::after{content:"";position:absolute;top:0;bottom:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-140%) skewX(-18deg)}
+    #btn-parse-scriptures:hover::after{animation:gsSheen .85s var(--ease)}
+    /* toolbar */
+    main>div:last-child>div:first-child{padding:14px 18px !important;border-radius:20px !important}
+    main>div:last-child>div:first-child label{color:var(--mut) !important;letter-spacing:.04em;font-size:12.5px !important}
+    main>div:last-child>div:first-child select{
+      background:rgba(255,255,255,.06) !important;border:1px solid var(--line) !important;border-radius:999px !important;
+      color:var(--txt) !important;font-size:13px !important;padding:8px 14px !important;transition:border-color .25s !important;
+    }
+    main>div:last-child>div:first-child select:focus{border-color:rgba(201,162,39,.75) !important;outline:none}
+    main>div:last-child>div:first-child select option{color:#14213d}
+    main>div:last-child>div:first-child button{
+      background:rgba(255,255,255,.05) !important;border:1px solid var(--line) !important;color:var(--mut) !important;
+      border-radius:999px !important;min-height:36px;transition:transform .16s var(--ease),background .22s,color .22s !important;
+    }
+    main>div:last-child>div:first-child button:hover{background:rgba(201,162,39,.18) !important;color:var(--gold2) !important}
+    main>div:last-child>div:first-child button:active{transform:scale(.93)}
+    main>div:last-child>div:first-child button.bg-amber-500{background:var(--gold) !important;border-color:var(--gold) !important;color:var(--ink) !important}
+    main>div:last-child>div:first-child .bg-slate-100{background:rgba(255,255,255,.04) !important;border:1px solid var(--line) !important;border-radius:999px !important;padding:5px 10px !important}
+    main>div:last-child>div:first-child .bg-slate-700,main>div:last-child>div:first-child .border-slate-700{background:var(--line) !important;border-color:var(--line) !important}
+    #slide-counter{color:var(--gold2) !important;font-weight:700;font-size:13px !important}
+    /* stage frame */
+    .gs-stage-frame{background:linear-gradient(160deg,#131f3d,#0c1529) !important;border:1px solid rgba(201,162,39,.28) !important;border-radius:28px !important;padding:16px !important;box-shadow:0 30px 70px rgba(0,0,0,.5) !important}
+    #slide-stage{border-radius:18px !important;animation:gsStage .7s var(--ease) .15s both}
+    #btn-download-single-image{background:rgba(10,17,34,.82) !important;border:1px solid rgba(201,162,39,.5) !important;color:var(--gold2) !important;border-radius:999px !important;padding:9px 16px !important;backdrop-filter:blur(8px)}
+    #btn-download-single-image:hover{background:var(--gold) !important;color:var(--ink) !important}
+    /* thumbnails */
+    main>div:last-child>div:nth-child(3) .border-indigo-200{border-color:var(--line) !important}
+    #btn-clear-slides{background:transparent !important;border:1px solid rgba(248,113,113,.45) !important;color:#fca5a5 !important;border-radius:999px !important;padding:7px 14px !important;transition:background .22s,transform .16s var(--ease) !important}
+    #btn-clear-slides:hover{background:rgba(220,38,38,.16) !important}
+    #btn-clear-slides:active{transform:scale(.95)}
+    #slides-thumbnail-container>*{transition:transform .3s var(--ease),box-shadow .3s !important;border-radius:14px}
+    #slides-thumbnail-container>*:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 0 1.5px rgba(201,162,39,.65)}
+    /* help modal + edit fields + toast */
+    #help-modal>div{background:#111b33 !important;border:1px solid var(--line);border-radius:26px !important;color:var(--txt);animation:gsRise .45s var(--ease) both}
+    #help-modal .text-slate-900,#help-modal .text-slate-700{color:var(--txt) !important}
+    #help-modal .text-slate-600,#help-modal .text-slate-500{color:var(--mut) !important}
+    #help-modal .bg-amber-500{background:var(--gold) !important;color:var(--ink) !important}
+    #help-modal a{color:var(--gold2) !important}
+    #btn-close-help{color:var(--mut) !important;border-radius:999px !important}
+    #btn-close-help:hover{background:rgba(255,255,255,.08) !important}
+    #edit-heading,#edit-reference,#edit-content{background:rgba(255,255,255,.06) !important;border:1px solid var(--line) !important;border-radius:14px !important;color:var(--txt) !important}
+    #edit-save{background:var(--gold) !important;color:var(--ink) !important;border-radius:999px !important;font-weight:800}
+    #edit-cancel{border-radius:999px !important}
+    #toast-container>*{border-radius:16px !important;backdrop-filter:blur(10px)}
+    footer{background:transparent !important;border-top:1px solid var(--line) !important;padding:20px !important}
+    footer p{color:var(--mut) !important;font-size:13px !important}
+    footer span{color:rgba(168,176,196,.4) !important}
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      html{scroll-behavior:auto}
+    }
+</style>
 </head>
-<body class="min-h-screen flex flex-col font-sans" style="background:#e7ede6;color:#173d34" selection:bg-amber-500/30 selection:text-amber-200">
+<body class="min-h-screen flex flex-col font-sans">
 
   <!-- 목회 앱박스로 돌아가기 버튼 (상단) -->
-  <div style="background:#1e3a5f;text-align:center;padding:10px 16px;">
-    <a href="https://pastor-app-box.vercel.app" style="display:inline-block;background:#c9a227;color:#1e3a5f;font-weight:800;font-size:15px;line-height:1.4;padding:10px 22px;border-radius:999px;text-decoration:none;">목회 앱박스로 돌아가기 (클릭해주세요)</a>
+  <div style="position:relative;z-index:2;background:rgba(10,17,34,.85);text-align:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)">
+    <a href="https://pastor-app-box.vercel.app" style="display:inline-block;background:#c9a227;color:#0a1122;font-weight:800;font-size:15px;line-height:1.4;padding:12px 28px;border-radius:999px;text-decoration:none;box-shadow:0 10px 26px rgba(201,162,39,.30)">목회 앱박스로 돌아가기 (클릭해주세요)</a>
   </div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-40" style="background:#f6f8f1;border-bottom:1px solid #cfdbce" px-4 lg:px-8 py-3 flex flex-col md:flex-row items-center justify-between shadow-md shadow-slate-200/60 gap-3">
+  <header class="sticky top-0 z-40 px-4 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3">
     <!-- Logo & Title -->
     <div class="flex items-center space-x-3 w-full md:w-auto justify-between md:justify-start">
       <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#24664e] to-[#173d34] flex items-center justify-center shadow-lg shadow-amber-900/30 ring-1 ring-amber-400/40">
+        <div class="gs-logo w-11 h-11 flex items-center justify-center">
           <i data-lucide="presentation" class="w-6 h-6 text-white"></i>
         </div>
         <div>
-          <h1 class="text-xl font-bold tracking-tight" style="color:#173d34" flex items-center gap-2">
-            GraceSlide <span class="text-xs px-2 py-0.5 rounded-md bg-[#e9f0e4] text-[#24664e] border border-[#24664e]/30 font-semibold tracking-wide">PRO</span>
+          <h1 class="flex items-center gap-2.5">
+            GraceSlide <span class="gs-pro text-xs font-bold">PRO</span>
             <span class="text-xs text-slate-400 font-normal">v1.0</span>
           </h1>
           <p class="text-xs text-slate-500 hidden sm:block">성경 구절 자동 분할 · 핵심 문장 AI 실사 이미지 · PPT 자동 생성</p>
@@ -122,7 +255,7 @@
     <div class="lg:col-span-5 flex flex-col space-y-6">
       
       <!-- Sermon Metadata -->
-      <div class="glass-panel p-6 rounded-2xl border-2 border-slate-300 shadow-md bg-white">
+      <div class="glass-panel gs-panel p-6 sm:p-7">
         <h2 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
           <i data-lucide="info" class="w-5 h-5 text-[#24664e]"></i> 설교 기본 정보 (타이틀 슬라이드용)
         </h2>
@@ -139,7 +272,7 @@
       </div>
 
       <!-- Scripture Extractor -->
-      <div class="p-6 rounded-2xl shadow-md flex flex-col flex-grow min-h-[300px]" style="background:#fdf6ec;border:2px solid #e5c768">
+      <div class="gs-panel p-6 sm:p-7 flex flex-col flex-grow min-h-[300px]">
         <label class="text-base font-bold text-slate-800 flex items-center gap-2 mb-3">
           <i data-lucide="book-open" class="w-5 h-5 text-[#d97b3c]"></i> 설교 교안 본문 (성경구절 자동 추출)
         </label>
@@ -163,7 +296,7 @@
     <div class="lg:col-span-7 flex flex-col space-y-6">
       
       <!-- Toolbar -->
-      <div class="p-3.5 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-3" style="background:#fbfcf6;border:2px solid #d8e2d7">
+      <div class="gs-panel flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <label class="text-xs font-semibold text-slate-700 whitespace-nowrap">전체 테마 색상:</label>
           <select id="theme-selector" class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-amber-300 font-semibold focus:outline-none cursor-pointer"></select>
@@ -225,7 +358,7 @@
       </div>
 
       <!-- Slide Stage -->
-      <div class="p-3 rounded-2xl shadow-xl relative flex-grow" style="background:#dfe7d8;border:2px solid #9bb091">
+      <div class="gs-stage-frame relative flex-grow">
         <div id="slide-stage" class="aspect-slide w-full rounded-xl overflow-hidden shadow-2xl relative flex flex-col justify-center items-center text-center select-none transition-all duration-300 group">
           <div id="stage-inner" class="w-full h-full flex flex-col justify-center items-center relative z-10"></div>
           <div id="stage-bg-overlay" class="absolute inset-0 z-0 hidden pointer-events-none transition-colors duration-500"></div>
@@ -241,7 +374,7 @@
       </div>
 
       <!-- Thumbnail Deck with Drag & Drop -->
-      <div class="p-6 rounded-2xl shadow-md" style="background:#fbfcf6;border:2px solid #d8e2d7">
+      <div class="gs-panel p-6 sm:p-7">
         <div class="flex items-center justify-between mb-3 border-b border-indigo-200 pb-2">
           <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
             <i data-lucide="layers" class="w-4 h-4"></i> 슬라이드 구성 목록 <span class="text-slate-500 font-normal">(드래그하여 순서 변경)</span>
@@ -312,15 +445,15 @@
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white px-4 lg:px-8 py-3 flex items-center justify-center gap-3">
+  <footer class="px-4 lg:px-8 flex items-center justify-center gap-3">
     <p class="text-xs text-slate-500">GraceSlide Pro v1.0</p>
     <span class="text-slate-300">|</span>
     <p class="text-xs text-slate-500">앱 문의) shs목사 · ttd0732@hanmail.net</p>
   </footer>
 
   <!-- 목회 앱박스로 돌아가기 버튼 (하단) -->
-  <div style="background:#1e3a5f;text-align:center;padding:14px 16px;">
-    <a href="https://pastor-app-box.vercel.app" style="display:inline-block;background:#c9a227;color:#1e3a5f;font-weight:800;font-size:15px;line-height:1.4;padding:10px 22px;border-radius:999px;text-decoration:none;">목회 앱박스로 돌아가기 (클릭해주세요)</a>
+  <div style="position:relative;z-index:2;background:rgba(10,17,34,.85);text-align:center;padding:22px 16px 30px">
+    <a href="https://pastor-app-box.vercel.app" style="display:inline-block;background:#c9a227;color:#0a1122;font-weight:800;font-size:15px;line-height:1.4;padding:12px 28px;border-radius:999px;text-decoration:none;box-shadow:0 10px 26px rgba(201,162,39,.30)">목회 앱박스로 돌아가기 (클릭해주세요)</a>
   </div>
 
   <script type="module">
@@ -1963,16 +2096,16 @@ ${text}`;
     init();
   </script>
 
-<div id="pastor-app-lock" style="position:fixed;inset:0;z-index:999999;background:#16283f;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Malgun Gothic',sans-serif">
-  <form id="pastor-app-lock-form" style="background:#fff;border-radius:18px;padding:24px 16px;max-width:420px;width:100%;text-align:center;color:#1e3a5f">
+<div id="pastor-app-lock" style="position:fixed;inset:0;z-index:999999;background:radial-gradient(700px 420px at 80% -10%,rgba(201,162,39,.20),transparent 60%),#0a1122;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif">
+  <form id="pastor-app-lock-form" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:36px 28px;max-width:420px;width:100%;text-align:center;color:#f2efe6;box-shadow:0 30px 70px rgba(0,0,0,.5);backdrop-filter:blur(14px)">
     <div style="font-size:40px">🔒</div>
     <h2 style="font-size:22px;margin:10px 0 6px">GraceSlide Pro</h2>
-    <p style="font-size:14px;color:#4a5a70;line-height:1.6">이 앱은 비번이 필요합니다.<br>운영자 키 또는 이 앱의 비번을 입력하세요.</p>
+    <p style="font-size:14.5px;color:#a8b0c4;line-height:1.65">이 앱은 비번이 필요합니다.<br>운영자 키 또는 이 앱의 비번을 입력하세요.</p>
     <p style="font-size:clamp(13px,4vw,15px);color:#c0392b;font-weight:900;margin-top:14px;background:#fff3cd;border:2px solid #f0b429;border-radius:12px;padding:12px 6px;white-space:nowrap;text-align:center">앱비번문의는 shs운영자에게 문의하세요</p>
-    <input id="pastor-app-lock-input" type="password" inputmode="numeric" autocomplete="off" placeholder="비번 입력" style="width:100%;padding:14px;border:2px solid #d9d2bf;border-radius:12px;font-size:18px;text-align:center;margin:16px 0 10px;box-sizing:border-box">
-    <button type="submit" style="width:100%;padding:14px;background:#1e3a5f;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer">앱 열기</button>
+    <input id="pastor-app-lock-input" type="password" inputmode="numeric" autocomplete="off" placeholder="비번 입력" style="width:100%;padding:15px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#f2efe6;border-radius:999px;font-size:18px;text-align:center;margin:18px 0 12px;box-sizing:border-box;outline:none">
+    <button type="submit" style="width:100%;padding:15px;background:#c9a227;color:#0a1122;border:none;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 14px 32px rgba(201,162,39,.30)">앱 열기</button>
     <p id="pastor-app-lock-error" style="display:none;color:#c0392b;font-size:14px;margin-top:12px">비번이 맞지 않습니다. 다시 입력해 주세요.</p>
-    <p style="font-size:12px;color:#7a8798;margin-top:14px">한 번 맞히면 이 기기에서는 다음부터 묻지 않습니다.</p>
+    <p style="font-size:12.5px;color:#8b95ad;margin-top:16px">한 번 맞히면 이 기기에서는 다음부터 묻지 않습니다.</p>
   </form>
 </div>
 <script>
